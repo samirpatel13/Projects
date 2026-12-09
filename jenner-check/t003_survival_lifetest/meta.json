@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_survival_lifetest",
+  "source_file": "Survival Analysis/SurvivalAnalysis.sas",
+  "source_blob_sha": "5692df00ad8da9c3b6c49bf4570db456146920ba",
+  "source_commit": "a63a72c627a6a1d28d49596869aeb61288469f5a",
+  "notes": "SurvivalAnalysis frequency/means/ANOVA/NPAR1WAY/LIFETEST steps on 60 mock pumps; the two life-table hazard-plot blocks are not included in this bundle; libname replaced by an inline datalines step"
+}

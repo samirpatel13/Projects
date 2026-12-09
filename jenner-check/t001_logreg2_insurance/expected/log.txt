@@ -1,0 +1,208 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /******************************************************************************************************
+5          Programmer: Samir Patel
+6          Date: 9/11/2019
+7          Assignment: Logistic Regression 2
+8          ******************************************************************************************************/
+9
+10         /* mock data standing in for the course dataset insurance_t_bin */
+11         data logreg2;
+12         	input INS DDA CASHBK DIRDEP NSF SAV ATM CD IRA LOC ILS MM MMCRED MTG SDB MOVED INAREA BRANCH $ RES DDABAL_Bin ACCTAGE_Bin DEPAMT_Bin CHECKS_Bin NSFAMT_Bin PHONE_Bin TELLER_Bin SAVBAL_Bin ATMAMT_Bin POS_Bin POSAMT_Bin CDBAL_Bin IRABAL_Bin LOCBAL_Bin INVBAL_Bin ILSBAL_Bin MMBAL_Bin MTGBAL_Bin CCBAL_Bin INCOME_Bin LORES_Bin HMVAL_Bin AGE_Bin CRSCORE_Bin INV CC CCPURC HMOWN;
+13         	datalines;
+94         ;
+95         run;
+NOTE: DATA WORK.LOGREG2
+
+NOTE: Processing inline DATALINES (80 lines)
+
+NOTE: The data set WORK.LOGREG2 has 80 observations and 47 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96
+97         proc print data=logreg2 (obs=100);
+98         run;
+NOTE: PROC PRINT data=WORK.LOGREG2
+
+
+NOTE: There were 80 observations read from the data set WORK.LOGREG2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+99
+100        %let predictors = DDA	CASHBK	DIRDEP	NSF	SAV	ATM	CD	IRA	LOC	ILS	MM	MMCRED	MTG	SDB	MOVED
+101        				INAREA	BRANCH	RES	DDABAL_Bin	ACCTAGE_Bin	DEPAMT_Bin	CHECKS_Bin	NSFAMT_Bin
+102        				PHONE_Bin	TELLER_Bin	SAVBAL_Bin	ATMAMT_Bin	POS_Bin	POSAMT_Bin	CDBAL_Bin
+103        				IRABAL_Bin	LOCBAL_Bin	INVBAL_Bin	ILSBAL_Bin	MMBAL_Bin	MTGBAL_Bin	CCBAL_Bin
+104        				INCOME_Bin	LORES_Bin	HMVAL_Bin AGE_Bin	CRSCORE_Bin	INV2 CC2 CCPURC2 HMOWN2;
+105        /******************************************************************************************************
+106        * Objective 1: For any variable with missing values, change the data to include a missing category    *
+107        * instead of a missing value for the categorical variable                                             *
+108        ******************************************************************************************************/
+109
+110        /*** check to see which variables have missing values ***/
+111        proc means data=logreg2 nmiss;
+112        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+113        /*** INV, CC, CCPURC, HMOWN all have missing values. Create new variables as INV2, CC2, CCPURC2, HMOWN2
+114        	 with recode set as a missing flag***/
+115
+116        data logreg2;
+117        	set logreg2;
+118        	INV2 =put(INV,1.);
+119        	CC2 = put(CC,1.);
+120        	CCPURC2 = put(CCPURC,1.);
+121        	HMOWN2 = put(HMOWN,1.);
+122        	if INV2 = . then INV2 = "M";
+123        	if CC2 = . then CC2 = "M";
+124        	if CCPURC2 = . then CCPURC2 = "M";
+125        	if HMOWN2 = . then HMOWN2 = "M";
+126        	drop INV CC CCPURC HMOWN;
+127        run;
+NOTE: DATA WORK.LOGREG2
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      122:5   123:5   124:5   125:5
+
+NOTE: There were 80 observations read from the data set WORK.LOGREG2.
+NOTE: The data set WORK.LOGREG2 has 80 observations and 47 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+128
+129        /*** check to see if values have been recoded correctly and checking for complete seperation ***/
+130        /******************************************************************************************************
+131        *  Objective 2:Check each variable for separation concerns. Document in the report and adjust any     *
+132        *  variables with complete or quasi-separation concerns                                               *
+133        ******************************************************************************************************/
+134        proc freq data=logreg2 nlevels;
+135        	tables INS*(&predictors.) / nocol norow nocum nopercent;
+136        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+137
+138        /*************************************************
+139        *Complete Seperation:                            *
+140        *Quasai Complete Seperation: CASHBK MMCRED       *
+141                                                         *
+142        Solution: Recode CASHBK = 2 to CASHBK = 1        *
+143        		  Recode MMCRED = 5 to MMCRED = 3        *
+144        *************************************************/
+145
+146        proc freq data=logreg2;
+147        	tables INS*(CASHBK MMCRED);
+148        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+149
+150        data logreg2;
+151        	set logreg2;
+152        	if CASHBK = 2 then CASHBK = 1;
+153        	if MMCRED = 5 then MMCRED = 3;
+154        run;
+NOTE: DATA WORK.LOGREG2
+
+
+NOTE: There were 80 observations read from the data set WORK.LOGREG2.
+NOTE: The data set WORK.LOGREG2 has 80 observations and 47 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+155
+156        proc freq data=logreg2;
+157        	tables INS*(CASHBK MMCRED);
+158        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+159
+160
+161        /******************************************************************************************************
+162        *Objective 3: Use backward selection to do the variable selection – the Bank currently uses           *
+163        * alpha = 0.002and p-values to perform backward, but is open to another technique and/or significance *
+164        * level if documented in your report.                                                                 *
+165        *Objective 4: Report the final variables from this model ranked by p-value.                           *
+166        ******************************************************************************************************/
+167
+168        proc logistic data=logreg2 plots(only)=(oddsratio);
+169        	class &predictors. / param=ref;
+170        	model INS(event='1') = &predictors. / selection=backward slstay = .002
+171        										  clodds = pl clparm = pl;
+172        run;
+NOTE: PROC LOGISTIC data=WORK.LOGREG2
+
+WARNING: There is a complete separation of data points. The maximum likelihood estimate does not exist.
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+173
+174        %let sigpred = DDA	NSF	IRA	ILS	MM	BRANCH	DDABAL_Bin	CHECKS_Bin	TELLER_Bin
+175        			   SAVBAL_Bin	ATMAMT_Bin	CDBAL_Bin	INV2	CC2;
+176
+177
+178
+179
+180        /******************************************************************************************************
+181        * Objective 6: Investigate possible interactions using forward selection including only the main      *
+182        * effects from your previous final model. DDABAL_BIN*SAVBAL_Bin MM*DDABAL_Bin DDA*IRA are sig.		  *
+183        ******************************************************************************************************/
+184
+185
+186        proc logistic data=logreg2 plots(only)=(oddsratio);
+187        	class &sigpred.;
+188        	model INS(event='1') = &sigpred. DDA|NSF|IRA|ILS|MM|BRANCH|DDABAL_Bin|CHECKS_Bin|Teller_Bin
+189        									 |SAVBAL_Bin|ATMAMT_Bin|CDBAL_Bin|INV2|CC2 @2 / selection=forward slentry=.002;
+190        run;
+NOTE: PROC LOGISTIC data=WORK.LOGREG2
+
+191
+192
+193
+194        /*** Checking for any seperation problems in significant interactions, no seperation issues found. ***/
+195        proc freq data=logreg2;
+196        	tables DDABAL_BIN*SAVBAL_Bin MM*DDABAL_Bin DDA*IRA;
+197        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+198
+199
+200
+201
+202        /***** Model creation using AIC Criteria ***/
+203
+204        proc logistic data=logreg2 plots(only)=(oddsratio);
+205        	class &predictors. / param=ref;
+206        	model INS(event='1') = &predictors. / selection=backward slstay = .1573
+207        										  clodds = pl clparm = pl;
+208        run;
+NOTE: PROC LOGISTIC data=WORK.LOGREG2
+
+WARNING: There is a complete separation of data points. The maximum likelihood estimate does not exist.
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+209
+210
+211
+212        %let sigpred = DIRDEP	NSF	SAV	IRA	LOC	ILS	MM	MTG	BRANCH	DDABAL_Bin	CHECKS_Bin	NSFAMT_Bin
+213        			   TELLER_Bin	SAVBAL_Bin	ATMAMT_Bin	CDBAL_Bin	INCOME_Bin	HMVAL_Bin	INV2	CC2;
+214
+215        proc logistic data=logreg2 plots(only)=(oddsratio);
+216        	class &sigpred.;
+217        	model INS(event='1') = &sigpred. DIRDEP|NSF|SAV|IRA|LOC|ILS|MM|MTG|BRANCH|DDABAL_Bin
+218        									 |CHECKS_Bin|NSFAMT_Bin|TELLER_Bin|SAVBAL_Bin|ATMAMT_Bin
+219        									 |CDBAL_Bin|INCOME_Bin|HMVAL_Bin|INV2|CC2 @2 / selection=forward slentry=.1573;
+220        run;
+NOTE: PROC LOGISTIC data=WORK.LOGREG2
+
+221
+222
+223        %let sigpred = DDA NSF IRA ILS MM MTG DDABAL_BIN CHECKS_BIN TELLER_BIN SAVBAL_BIN ATMAMT_BIN CDBAL_BIN
+224        			   INV2 CC2;
+225
+226
+227        proc logistic data=logreg2 plots(only)=(oddsratio);
+228        	class &sigpred./param=effect;
+229        	model INS(event='1') = &sigpred. DDA*IRA;
+230        run;
+NOTE: PROC LOGISTIC data=WORK.LOGREG2
+

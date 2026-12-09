@@ -1,0 +1,101 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock data standing in for the course dataset hurricane */
+5          data sa_hurricane;
+6          	input hour survive reason age backup bridgecrane elevation gear servo slope trashrack h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48;
+7          	datalines;
+68         ;
+69         run;
+NOTE: DATA WORK.SA_HURRICANE
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set WORK.SA_HURRICANE has 60 observations and 59 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70
+71         data hurricane;
+72         	set sa_hurricane;
+73         	if reason = 2 then motor = 1;
+74         	else motor = 0;
+75         	age2 = age**2;
+76         	age3 = age**3;
+77         	slope2 = slope**2;
+78         	slope3 = slope**3;
+79         	trashrackh = trashrack * hour;
+80         	ID = _N_;
+81         run;
+NOTE: DATA WORK.HURRICANE
+
+
+NOTE: There were 60 observations read from the data set WORK.SA_HURRICANE.
+NOTE: The data set WORK.HURRICANE has 60 observations and 66 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+82
+83         /*** checking assumptions ***/
+84
+85         /* Linearity, slope breaks assumption looks cubic.  */
+86         proc phreg data = hurricane;
+87         	model hour*motor(0) = age backup bridgecrane elevation gear servo slope slope2 trashrack/ ties = efron;
+88         	assess var=(age elevation slope2) / resample;
+89         run;
+NOTE: PROC PHREG data=WORK.HURRICANE
+
+90
+91
+92         /* proportional hazards, trashback breaks assumption fix with identify transformation */
+93         proc phreg data=hurricane;
+94         	model hour*motor(0) = age backup bridgecrane elevation gear servo slope slope2 trashrack/ ties = efron;
+95         	assess ph / resample;
+96         run;
+NOTE: PROC PHREG data=WORK.HURRICANE
+
+97
+98
+99
+100
+101
+102        /* backward selection of variables */
+103        proc phreg data=hurricane;
+104        	model hour*motor(0) = age backup bridgecrane elevation gear servo slope slope2 trashrack trashrackh run12
+105        	/ ties=efron selection=backward sls=0.03;
+106        	array h(*) h1-h48;
+107        	hour_lag = h[hour] + h[hour-1]+ h[hour-2]+ h[hour-3]+ h[hour-4]+ h[hour-5]+ h[hour-6]+ h[hour-7]+ h[hour-8]+ h[hour-9]+ h[hour-10]+ h[hour-11];
+108        	if hour_lag = 12 then run12 = 1;
+109        	else run12=0;
+110        run;
+NOTE: PROC PHREG data=WORK.HURRICANE
+
+111
+112
+113        /* final model */
+114
+115        proc phreg data=hurricane;
+116        	model hour*motor(0) = age slope slope2;
+117        run;
+NOTE: PROC PHREG data=WORK.HURRICANE
+
+118
+119
+120        /*** old
+121        proc phreg data=hurricane;
+122        	model hour*motor(0) = age backup bridgecrane elevation gear servo slope trashrack /
+123        	ties=efron risklimits=pl selection=backward alpha=.03;
+124        	array hr(*) h1-h48;
+125        	motor = hr[hour];
+126        	assess ph var=(age slope) / resample;
+127        run;
+128
+129
+130        proc phreg data=hurricane;
+131        	model hour*motor(0) = age slope /
+132        	ties=efron risklimits=pl selection=backward alpha=.03 ;
+133        	array hr(*) h1-h48;
+134        	motor = hr[hour];
+135        run;
+136        ***/

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_logreg2_insurance",
+  "source_file": "Logistic Regression/LogReg2.sas",
+  "source_blob_sha": "883bdc15cdf2d6669ff8fd5a56502942acd79371",
+  "source_commit": "a63a72c627a6a1d28d49596869aeb61288469f5a",
+  "notes": "LogReg2 end to end (missing-category recode, separation checks, backward and forward selection, interaction model) on 80 mock rows standing in for insurance_t_bin; libname/set replaced by an inline datalines step, trailing model-formula note dropped"
+}
