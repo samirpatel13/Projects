@@ -1,0 +1,130 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock data standing in for the course dataset hurricane */
+5          data sa_hurricane;
+6          	input hour survive reason age backup bridgecrane elevation gear servo slope trashrack h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48;
+7          	datalines;
+68         ;
+69         run;
+NOTE: DATA WORK.SA_HURRICANE
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set WORK.SA_HURRICANE has 60 observations and 59 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70
+71         data hurricane;
+72         	set sa_hurricane;
+73         run;
+NOTE: DATA WORK.HURRICANE
+
+
+NOTE: There were 60 observations read from the data set WORK.SA_HURRICANE.
+NOTE: The data set WORK.HURRICANE has 60 observations and 59 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+74
+75         proc print data=hurricane (obs=10);
+76         run;
+NOTE: PROC PRINT data=WORK.HURRICANE
+
+
+NOTE: There were 10 observations read from the data set WORK.HURRICANE.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+77         /*** percent of pumps that survived the hurricane ***/
+78         proc freq data=hurricane;
+79         	table survive;
+80         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+81
+82         /*** Percentage of pumps in each type of failure and average failure time for each failure
+83         type. ***/
+84
+85         proc freq data=hurricane;
+86         	table survive;
+87         	by reason;
+88         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+89
+90         proc means data=hurricane mean median;
+91         	class reason;
+92         	var hour;
+93         	output out=failuretime median=median mean=mean;
+94         run;
+NOTE: PROC MEANS
+NOTE: The data set WORK.FAILURETIME has 6 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+95
+96         data failuretime;
+97         	set failuretime;
+98         	if _type_ = 0 then delete;
+99         	if reason = 0 then delete;
+100        run;
+NOTE: DATA WORK.FAILURETIME
+
+
+NOTE: There were 6 observations read from the data set WORK.FAILURETIME.
+NOTE: The data set WORK.FAILURETIME has 4 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102        /*** anova for to see if the means for hour is different across reason ***/
+103        proc anova data=hurricane;
+104        	where reason ne 0;
+105        	class reason;
+106        	model hour = reason;
+107        run;
+108
+109        /*** npar1way to see if the medians for hour is different across reason ***/
+110        proc npar1way data=hurricane median;
+NOTE: PROC ANOVA data=WORK.HURRICANE
+
+111        	where reason ne 0;
+112        	class reason;
+113        	var hour;
+114        run;
+NOTE: PROC NPAR1WAY data=WORK.HURRICANE
+
+115
+116
+117        /*** surivval graphs not by type ***/
+118
+119        proc lifetest data=hurricane;
+120        	time hour*survive(1);
+121        run;
+NOTE: PROC LIFETEST data=WORK.HURRICANE
+
+122
+123        /*** survival graphs by type ***/
+124        proc lifetest data=hurricane;
+125        	strata reason;
+126        	time hour*survive(1);
+127        run;
+NOTE: PROC LIFETEST data=WORK.HURRICANE
+
+128
+129        /*** last question ***/
+130        proc lifetest data = hurricane plots=s(cb=ep);
+131        time hour*survive(1);
+132        strata reason;
+133        run;
+NOTE: PROC LIFETEST data=WORK.HURRICANE
+
+134
+135
+136
+137
+138
+139
+140
+141

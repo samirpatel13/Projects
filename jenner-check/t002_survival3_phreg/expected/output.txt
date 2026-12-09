@@ -1,0 +1,245 @@
+                                                   The Jenner System             08:27 Wednesday, December 9, 2026     1
+
+                                                  The PHREG Procedure
+                                                   Model Information         
+
+                                           Data Set            WORK.HURRICANE
+                                           Dependent Variable  hour          
+                                           Censoring Variable  motor         
+                                           Censoring Value(s)  0             
+                                           Ties Handling       EFRON         
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                   Summary of the Number of Event and Censored Values
+
+                                      Total     Event  Censored  Percent Censored
+                                   --------  --------  --------  ----------------
+                                         60        13        47             78.33
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Model Fit Statistics             
+
+                                     Criterion  Without Covariates  With Covariates
+                                     ---------  ------------------  ---------------
+                                     -2 LOG L               92.948           88.742
+                                     AIC                    92.948          106.742
+                                     SBC                    92.948          111.826
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      4.2060         9      0.8973
+                                   Score                 4.3028         9      0.8904
+                                   Wald                  4.2070         9      0.8973
+
+                                       Analysis of Maximum Likelihood Estimates                       
+
+                 Parameter          DF  Estimate  Standard Error  Chi-Square  Pr > ChiSq  Hazard Ratio
+                 -----------  --------  --------  --------------  ----------  ----------  ------------
+                 age                 1  -0.03074         0.03637      0.7143      0.3980         0.970
+                 backup              1   0.37711         0.63071      0.3575      0.5499         1.458
+                 bridgecrane         1   0.11225         0.57530      0.0381      0.8453         1.119
+                 elevation           1   0.06585         0.15492      0.1807      0.6708         1.068
+                 gear                1   0.09279         0.62791      0.0218      0.8825         1.097
+                 servo               1   0.75790         0.62339      1.4781      0.2241         2.134
+                 slope               1   0.40862         0.67732      0.3640      0.5463         1.505
+                 slope2              1  -0.05967         0.07996      0.5568      0.4555         0.942
+                 trashrack           1  -0.67610         0.68269      0.9808      0.3220         0.509
+
+                                           Supremum Test for Functional Form                     
+
+                       Variable   Maximum Absolute Value  Replications       Seed  Pr > MaxAbsVal
+                       ---------  ----------------------  ------------  ---------  --------------
+                       age                        1.5208          1000  446356561          0.5580
+                       elevation                  1.6393          1000  446356561          0.3180
+                       slope2                     1.0566          1000  446356561          0.5590
+
+                                                   The Jenner System             08:27 Wednesday, December 9, 2026     2
+
+                                                  The PHREG Procedure
+                                                   Model Information         
+
+                                           Data Set            WORK.HURRICANE
+                                           Dependent Variable  hour          
+                                           Censoring Variable  motor         
+                                           Censoring Value(s)  0             
+                                           Ties Handling       EFRON         
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                   Summary of the Number of Event and Censored Values
+
+                                      Total     Event  Censored  Percent Censored
+                                   --------  --------  --------  ----------------
+                                         60        13        47             78.33
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Model Fit Statistics             
+
+                                     Criterion  Without Covariates  With Covariates
+                                     ---------  ------------------  ---------------
+                                     -2 LOG L               92.948           88.742
+                                     AIC                    92.948          106.742
+                                     SBC                    92.948          111.826
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      4.2060         9      0.8973
+                                   Score                 4.3028         9      0.8904
+                                   Wald                  4.2070         9      0.8973
+
+                                       Analysis of Maximum Likelihood Estimates                       
+
+                 Parameter          DF  Estimate  Standard Error  Chi-Square  Pr > ChiSq  Hazard Ratio
+                 -----------  --------  --------  --------------  ----------  ----------  ------------
+                 age                 1  -0.03074         0.03637      0.7143      0.3980         0.970
+                 backup              1   0.37711         0.63071      0.3575      0.5499         1.458
+                 bridgecrane         1   0.11225         0.57530      0.0381      0.8453         1.119
+                 elevation           1   0.06585         0.15492      0.1807      0.6708         1.068
+                 gear                1   0.09279         0.62791      0.0218      0.8825         1.097
+                 servo               1   0.75790         0.62339      1.4781      0.2241         2.134
+                 slope               1   0.40862         0.67732      0.3640      0.5463         1.505
+                 slope2              1  -0.05967         0.07996      0.5568      0.4555         0.942
+                 trashrack           1  -0.67610         0.68269      0.9808      0.3220         0.509
+
+                                   Supremum Test for Proportional Hazards Assumption              
+
+                      Variable     Maximum Absolute Value  Replications       Seed  Pr > MaxAbsVal
+                      -----------  ----------------------  ------------  ---------  --------------
+                      age                          0.4961          1000  692045970          0.4920
+                      backup                       1.1714          1000  692045970          0.0640
+                      bridgecrane                  1.1161          1000  692045970          0.0550
+                      elevation                    0.5011          1000  692045970          0.7380
+                      gear                         1.7585          1000  692045970          0.0050
+                      servo                        0.5138          1000  692045970          0.7620
+                      slope                        2.9732          1000  692045970          0.5560
+                      slope2                       2.8981          1000  692045970          0.5090
+                      trashrack                    1.1016          1000  692045970          0.2280
+
+                                                   The Jenner System             08:27 Wednesday, December 9, 2026     3
+
+                                                  The PHREG Procedure
+                                                   Model Information         
+
+                                           Data Set            WORK.HURRICANE
+                                           Dependent Variable  hour          
+                                           Censoring Variable  motor         
+                                           Censoring Value(s)  0             
+                                           Ties Handling       EFRON         
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                   Summary of the Number of Event and Censored Values
+
+                                      Total     Event  Censored  Percent Censored
+                                   --------  --------  --------  ----------------
+                                         60        13        47             78.33
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Model Fit Statistics             
+
+                                     Criterion  Without Covariates  With Covariates
+                                     ---------  ------------------  ---------------
+                                     -2 LOG L               92.948           67.060
+                                     AIC                    92.948           71.060
+                                     SBC                    92.948           72.190
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     25.8871         2      <.0001
+                                   Score                31.6801         2      <.0001
+                                   Wald                 15.2283         2      0.0005
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter         DF  Estimate  Standard Error  Chi-Square  Pr > ChiSq  Hazard Ratio
+                  ----------  --------  --------  --------------  ----------  ----------  ------------
+                  trashrack          1  10.04432         2.59579     14.9728      0.0001      23024.61
+                  trashrackh         1  -0.26670         0.06928     14.8189      0.0001         0.766
+
+                                                Model Selection Summary  
+
+                                               Criterion            Value
+                                               ----------------  --------
+                                               Selection Method  BACKWARD
+
+                                            Summary of Backward Elimination                      
+
+                           Step  Effect Removed        DF  Number In  Wald Chi-Square  Pr > ChiSq
+                       --------  --------------  --------  ---------  ---------------  ----------
+                              1  RUN12                  0         10           0.0000      1.0000
+                              2  age                    1          9           0.1356      0.7126
+                              3  gear                   1          8           0.8944      0.3443
+                              4  elevation              1          7           1.0568      0.3039
+                              5  slope                  1          6           1.1866      0.2760
+                              6  slope2                 1          5           0.8284      0.3627
+                              7  backup                 1          4           1.4861      0.2228
+                              8  bridgecrane            1          3           0.9284      0.3353
+                              9  servo                  1          2           0.9514      0.3294
+
+                                                   The Jenner System             08:27 Wednesday, December 9, 2026     4
+
+                                                  The PHREG Procedure
+                                                   Model Information         
+
+                                           Data Set            WORK.HURRICANE
+                                           Dependent Variable  hour          
+                                           Censoring Variable  motor         
+                                           Censoring Value(s)  0             
+                                           Ties Handling       BRESLOW       
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                   Summary of the Number of Event and Censored Values
+
+                                      Total     Event  Censored  Percent Censored
+                                   --------  --------  --------  ----------------
+                                         60        13        47             78.33
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Model Fit Statistics             
+
+                                     Criterion  Without Covariates  With Covariates
+                                     ---------  ------------------  ---------------
+                                     -2 LOG L               93.104           91.717
+                                     AIC                    93.104           97.717
+                                     SBC                    93.104           99.412
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      1.3870         3      0.7086
+                                   Score                 1.2511         3      0.7408
+                                   Wald                  1.2363         3      0.7443
+
+                                       Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Chi-Square  Pr > ChiSq  Hazard Ratio
+                  ---------  --------  --------  --------------  ----------  ----------  ------------
+                  age               1  -0.02657         0.03569      0.5543      0.4566         0.974
+                  slope             1   0.24162         0.59260      0.1662      0.6835         1.273
+                  slope2            1  -0.04138         0.07296      0.3217      0.5706         0.959
+

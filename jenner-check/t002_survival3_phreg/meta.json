@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_survival3_phreg",
+  "source_file": "Survival Analysis/SurvivalAnalysis3.sas",
+  "source_blob_sha": "4d9d08deb69cea4cce697a45d9851d079cc0c8fd",
+  "source_commit": "a63a72c627a6a1d28d49596869aeb61288469f5a",
+  "notes": "SurvivalAnalysis3 PHREG assessments, backward selection with lagged-array covariate and final model on 60 mock pumps standing in for the hurricane dataset; libname replaced by an inline datalines step"
+}

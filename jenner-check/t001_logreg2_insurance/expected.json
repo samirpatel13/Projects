@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-09T08:28:39.884636Z",
+  "_captured_run_id": "r_c8b6c5f4ee69440d8371ab922523c857",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.LOGREG2 has 80 observations and 47 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "There is a complete separation of data points. The maximum likelihood estimate does not exist.",
+      "The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.",
+      "There is a complete separation of data points. The maximum likelihood estimate does not exist.",
+      "The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable."
+    ]
+  }
+}
